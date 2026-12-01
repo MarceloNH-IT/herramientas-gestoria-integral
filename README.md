@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="logo.png" alt="Marcelo Nuñez Gestiones" width="480"/>
+  <img src="logo.png" alt="Marcelo Nuñez Gestiones" width="620"/>
 </p>
 
 <h1 align="center">⚖️ Marcelo Nuñez Gestiones — Buscador de Infracciones</h1>
