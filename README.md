@@ -1,112 +1,86 @@
-<p align="center">
-  <img src="logo.png" alt="Marcelo Nuñez Gestiones" width="160"/>
-</p>
+# 🎉 Animación de festejo al aprobar: HTML, CSS y JavaScript dentro de Streamlit
 
-<h1 align="center">⚖️ Marcelo Nuñez Gestiones — Buscador de Infracciones</h1>
+## 🚀 Resumen del cambio
 
-<p align="center">
-  Aplicación web modular en <strong>Python</strong> para consultar infracciones de tránsito por patente en <strong>13 jurisdicciones de Argentina</strong> (6 con consulta automática asíncrona en paralelo y 7 con acceso directo a portales oficiales), con monitoreo de servidores en tiempo real, caché inteligente y exportación estructurada a JSON.
-</p>
+Refactoricé la pantalla de resultados (`resultados()`) para mejorar la experiencia de usuario al aprobar el examen. Cuando el resultado es **aprobado (30 de 50 respuestas correctas o más)**, la aplicación muestra un festejo con tres elementos combinados:
 
-<p align="center">
-  <a href="https://gestorianunez-multas.streamlit.app" target="_blank">
-    <img src="https://img.shields.io/badge/🚀_Consultar_Infracciones_Online-c9a84c?style=for-the-badge&logoColor=0a1124" alt="Consultar Online"/>
-  </a>
-  <a href="https://wa.me/5491122533325?text=Hola%20Marcelo,%20quiero%20hacer%20una%20consulta." target="_blank">
-    <img src="https://img.shields.io/badge/WhatsApp_Directo-22c55e?style=for-the-badge&logo=whatsapp&logoColor=white" alt="WhatsApp"/>
-  </a>
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white"/>
-  <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white"/>
-  <img src="https://img.shields.io/badge/HTTPX-Async-2C5BB4?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Linter-Flake8-black?style=flat-square"/>
-</p>
+| Elemento | Comportamiento |
+|---|---|
+| 🎈 **Globos** | Suben por la pantalla durante **30 segundos**, con tamaños, colores y balanceo variados. |
+| 🎆 **Fuegos artificiales** | Ráfagas de partículas desde ambos costados durante **10 segundos**. |
+| 🏆 **Cartel "¡Felicitaciones, aprobaste!"** | Sube lentamente hasta el centro (4 s), se mantiene quieto **5 s** y luego se esfuma. |
 
 ---
 
-## 🌐 Acceso a la aplicación
+## 🛠️ Desafío técnico
 
-* **Buscador en línea:** 👉 [gestorianunez-multas.streamlit.app](https://gestorianunez-multas.streamlit.app)
-* **Bitácora técnica de desarrollo:** Ver [`BITACORA.md`](./BITACORA.md)
+Streamlit es excelente para desplegar aplicaciones rápido, pero por seguridad **no ejecuta JavaScript** que se inserte con `st.markdown(..., unsafe_allow_html=True)`: sanitiza el HTML y elimina atributos como `onerror` y etiquetas `<script>`. Además, cualquier línea con sangría dentro del texto puede interpretarse como bloque de código Markdown.
 
----
+En una primera versión intenté inyectar el código con el truco de una imagen invisible (`<img src="dummy" onerror="...">`). El resultado fue que el código JavaScript se mostraba **como texto en pantalla** al finalizar el examen, en lugar de ejecutarse.
 
-## ✨ Funcionalidades clave
+## 💡 Solución implementada
 
-* **Validación de dominios argentinos:** Soporta patentes formato Mercosur, antiguas y motovehículos (`ABC123`, `AB123CD`, `A123BCD`, `123ABC`).
-* **Consultas asíncronas en paralelo:** Ejecución concurrente mediante `asyncio` y `httpx` con reintento automático ante errores de transporte y *timeout* controlado (150 s).
-* **Tablero de estado de servidores:** Verifica la disponibilidad de los portales activos (con caché de 120 s) y omite automáticamente los portales caídos para evitar consumo innecesario de captchas.
-* **Caché en memoria (TTL 10 minutos):** Evita consultas duplicadas sobre la misma patente y optimiza el saldo del proveedor anti-captcha.
-* **Resolución de desafíos anti-bot:** Soporte para **reCAPTCHA v2** y **Cloudflare Turnstile** mediante proveedor configurable (`CapSolver` por defecto), más modo simulacro sin consumo de saldo.
-* **Exportación y gestión comercial:** Descarga del reporte completo en formato **JSON** y botón de contacto directo por **WhatsApp** con el resumen prearmado (patente, cantidad de multas y monto total).
-* **Panel de administración protegido (`?admin=1`):** Acceso autenticado mediante `hmac.compare_digest` para activar modo simulacro, modo demo, selección individual de portales, omisión de caché e inspección de respuestas crudas.
+Reemplacé ese enfoque por un **iframe con JavaScript** (`st.iframe`, con `streamlit.components.v1.html` como respaldo para versiones anteriores de Streamlit). El iframe sí ejecuta scripts y, desde ahí, dibuja los elementos sobre la página principal (`window.parent.document`), de modo que la animación ocupa toda la pantalla.
 
----
+### 1. CSS: animaciones con `@keyframes`
 
-## 🗺️ Cobertura de jurisdicciones (13 portales)
+- **Globos:** cada globo es un elemento con la animación `festejoSubir` (movimiento vertical con oscilación lateral). Se generan de forma continua durante 30 segundos con `setInterval`, con tamaño, posición, duración y color (`hue-rotate`) aleatorios.
+- **Cartel:** la animación `festejoCartel` (10,5 s) tiene tres fases: entrada desde abajo hasta el centro, permanencia de 5 segundos y desvanecimiento final.
+- **`pointer-events: none`:** todas las capas animadas dejan pasar los clics, para que nunca bloqueen los botones de Streamlit que están debajo.
 
-### Consulta automática (6 jurisdicciones)
-| Jurisdicción | Conector | Protección / Desafío | Portal oficial |
-| :--- | :--- | :--- | :--- |
-| **CABA** | `conectores/caba.py` | reCAPTCHA v2 | Integrado |
-| **Provincia de Buenos Aires (PBA)** | `conectores/pba.py` | reCAPTCHA v2 | Integrado |
-| **Entre Ríos** | `conectores/entre_rios.py` | Cloudflare Turnstile | [Monitoreo Vial Entre Ríos](https://monitoreovialentrerios.info/#/consulta-infracciones) |
-| **Avellaneda** | `conectores/avellaneda.py` | Sin CAPTCHA (API JSON) | [Multas MDA](https://multas.mda.gob.ar) |
-| **Lomas de Zamora** | `conectores/lomas.py` | Sin CAPTCHA (ASP.NET + PDF) | Integrado |
-| **Vicente López** | `conectores/vicente_lopez.py` | Cloudflare Turnstile | Integrado |
+### 2. JavaScript puro
 
-### Acceso directo a portales oficiales (7 jurisdicciones)
-| Jurisdicción | Protección | Enlace directo |
-| :--- | :--- | :--- |
-| **Posadas (Misiones)** | Sin CAPTCHA | [Portal Posadas](https://sistema.posadas.gov.ar/mp_sistemas/autogestion/consultarmultadominio) |
-| **Rosario** | Sin CAPTCHA | [Portal Rosario](https://www.rosario.gob.ar/gdm/patente.do?accion=ir) |
-| **Ezeiza** | reCAPTCHA | [Portal Ezeiza](https://consulta-web.infratrack.com.ar/consultas.php?municipio=ezeiza) |
-| **Misiones** | CAPTCHA | [Monitoreo Vial Misiones](https://monitoreovialmisiones.info/#/) |
-| **Lanús** | reCAPTCHA | [Lanús Digital](https://tramitesweb.lanus.gob.ar/lanusdigital/mis-dominios) |
-| **Córdoba Caminera** | Sin CAPTCHA | [Rentas Córdoba](https://www.rentascordoba.gob.ar/emision/ver-y-pagar/caminera) |
-| **Santa Fe** | CAPTCHA Texto | [Juzgado Virtual Santa Fe](https://www.santafe.gov.ar/juzgadovirtual/consultaInfraccion.do?method=BusquedaVehiculo) |
+- **Carga dinámica de la librería:** el script verifica si `canvas-confetti` ya está cargada y, si no, la inyecta desde un CDN público (jsDelivr).
+- **Fuegos artificiales:** la función `fuegos()` usa un `setInterval` cada 250 ms y lanza ráfagas de partículas desde ambos márgenes laterales; la cantidad de partículas **decrece** con el tiempo restante durante 10 segundos.
+- **Degradación segura:** si el CDN no carga, se muestran igualmente los globos y el cartel, sin errores.
+- **Limpieza automática:** al terminar la animación, o si el usuario sale de la pantalla de resultados, se eliminan del DOM todos los elementos creados.
+
+### 3. Control del estado en Python
+
+- El festejo se dispara **solo si el usuario aprobó** y una sola vez por intento, controlado con `st.session_state`.
+- El iframe permanece montado mientras el usuario está en la pantalla de resultados, para que la animación no se reinicie ni se corte con las interacciones.
+
+### 4. Mejora de usabilidad de las opciones
+
+- Círculos de selección (`radio`) más grandes (30 px) y más separación entre opciones y entre preguntas, con resaltado al pasar el mouse. Esto reduce errores de selección, sobre todo en celulares.
+
+### 5. Verificación
+
+- Simulación del examen completo con las pruebas automatizadas de Streamlit (`streamlit.testing.v1.AppTest`), tanto para el caso **aprobado** (aparece el festejo) como **desaprobado** (no aparece).
+- Prueba de la lógica JavaScript en un DOM simulado (jsdom) para comprobar la creación y la limpieza de los elementos.
 
 ---
 
-## 🏛️ Arquitectura del repositorio
+## 🧰 Tecnologías utilizadas en esta mejora
 
-```text
-herramientas-gestoria-integral/
-├── .streamlit/                 # Configuración de tema y navegador para Streamlit
-├── core/
-│   ├── modelos.py              # Dataclasses de dominio, estados y excepciones tipadas
-│   ├── captcha.py              # Cliente asíncrono anti-captcha + SolverSimulacro
-│   └── parser.py               # Normalización, parseo HTML/JSON y zona horaria (TZ_AR)
-├── conectores/
-│   ├── base.py                 # Cliente HTTP asíncrono (httpx) y utilidades comunes
-│   ├── caba.py                 # Conector CABA
-│   ├── pba.py                  # Conector PBA
-│   ├── entre_rios.py           # Conector Entre Ríos
-│   ├── avellaneda.py           # Conector Avellaneda
-│   ├── lomas.py                # Conector Lomas de Zamora
-│   └── vicente_lopez.py        # Conector Vicente López
-├── static/                     # Recursos estáticos de la interfaz web
-├── api.py                      # Capa API backend
-├── GestoriaF.py                # Interfaz principal en Streamlit, caché y monitoreo
-├── BITACORA.md                 # Registro técnico de avances y decisiones
-├── requirements.txt            # Dependencias Python
-├── .flake8                     # Configuración de linting
-└── logo.png                    # Identidad visual
+`Python` · `Streamlit` (`st.iframe`, `st.session_state`) · `HTML5` · `CSS3` (`@keyframes`, `position: fixed`, `pointer-events`) · `JavaScript` (DOM, `setInterval`, `setTimeout`) · `canvas-confetti` (CDN jsDelivr) · `Git` / `GitHub` · `Streamlit Community Cloud`
+
+---
+
+## 📝 Mensaje de commit sugerido
+
+```
+feat: festejo al aprobar (globos 30s, fuegos 10s, cartel animado) y opciones de respuesta mas grandes
 ```
 
+---
+---
 
-👤 Autor y contacto
-Horacio Marcelo Nuñez — Mandatario del Automotor Matriculado & Desarrollador Python
+# 📌 Entrada para el portafolio
 
-GitHub: @MarceloNH-IT
+### Simulador de Examen RPA CABA: Administrador de Consorcios
 
-Instagram: @marcelonunezgestiones
+Aplicación web interactiva para practicar el examen de idoneidad del Registro Público de Administradores de la Ciudad de Buenos Aires: 50 preguntas de opción múltiple, temporizador de 60 minutos, mezcla aleatoria de opciones, historial de intentos y rendimiento por área temática.
 
-WhatsApp: +54 9 11 2253-3325
+**🔗 Demo en vivo:** https://examenadmconsorciofinal-ij6a4x7i2rpjzvpgymv4sc.streamlit.app
 
-Email: marcelonunezgestiones@gmail.com
+**Lo que aplico en este proyecto**
 
-Aviso: La información se obtiene directamente de los portales oficiales de cada jurisdicción y tiene carácter meramente informativo.
+- **Python:** lógica del examen, manejo de estado con `st.session_state`, temporizador con fragmentos, persistencia de historial y control de concurrencia con `threading.Lock`.
+- **Streamlit:** interfaz web, despliegue continuo con Streamlit Community Cloud conectado a GitHub.
+- **HTML / CSS / JavaScript:** diseño visual personalizado (fondo, tipografías, contraste), animaciones con `@keyframes` y festejo con globos, fuegos artificiales y cartel al aprobar, integrados mediante un iframe que ejecuta JavaScript.
+- **Resolución de problemas:** identifiqué que Streamlit sanitiza el JavaScript enviado con `st.markdown`, diagnostiqué el error (el código se mostraba como texto) y lo resolví con un enfoque alternativo.
+- **Calidad:** pruebas automatizadas del flujo completo con `AppTest`, y control de versiones con Git y GitHub.
+
+<!-- Opcional, si querés dejar constancia: -->
+<!-- Desarrollado con asistencia de IA (Claude, de Anthropic) para depuración y revisión de código. -->
