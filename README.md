@@ -95,3 +95,18 @@ herramientas-gestoria-integral/
 ├── requirements.txt            # Dependencias Python
 ├── .flake8                     # Configuración de linting
 └── logo.png                    # Identidad visual
+```
+
+
+👤 Autor y contacto
+Horacio Marcelo Nuñez — Mandatario del Automotor Matriculado & Desarrollador Python
+
+GitHub: @MarceloNH-IT
+
+Instagram: @marcelonunezgestiones
+
+WhatsApp: +54 9 11 2253-3325
+
+Email: marcelonunezgestiones@gmail.com
+
+Aviso: La información se obtiene directamente de los portales oficiales de cada jurisdicción y tiene carácter meramente informativo.
