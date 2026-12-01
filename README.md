@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="logo.png" alt="Marcelo Nuñez Gestiones" width="340"/>
+  <img src="logo.png" alt="Marcelo Nuñez Gestiones" width="480"/>
 </p>
 
 <h1 align="center">⚖️ Marcelo Nuñez Gestiones — Buscador de Infracciones</h1>
@@ -9,20 +9,20 @@
 </p>
 
 <p align="center">
-  <a href="[https://gestorianunez-multas.streamlit.app](https://gestorianunez-multas.streamlit.app)" target="_blank">
-    <img src="[https://img.shields.io/badge/](https://img.shields.io/badge/)🚀_Consultar_Infracciones_Online-c9a84c?style=for-the-badge&logoColor=0a1124" alt="Consultar Online"/>
+  <a href="https://gestorianunez-multas.streamlit.app" target="_blank">
+    <img src="https://img.shields.io/badge/Consultar_Infracciones_Online-c9a84c?style=for-the-badge&logoColor=0a1124" alt="Consultar Online"/>
   </a>
-  <a href="[https://wa.me/5491122533325?text=Hola%20Marcelo,%20quiero%20hacer%20una%20consulta](https://wa.me/5491122533325?text=Hola%20Marcelo,%20quiero%20hacer%20una%20consulta)." target="_blank">
-    <img src="[https://img.shields.io/badge/WhatsApp_Directo-22c55e?style=for-the-badge&logo=whatsapp&logoColor=white](https://img.shields.io/badge/WhatsApp_Directo-22c55e?style=for-the-badge&logo=whatsapp&logoColor=white)" alt="WhatsApp"/>
+  <a href="https://wa.me/5491122533325?text=Hola%20Marcelo,%20quiero%20hacer%20una%20consulta." target="_blank">
+    <img src="https://img.shields.io/badge/WhatsApp_Directo-22c55e?style=for-the-badge&logo=whatsapp&logoColor=white" alt="WhatsApp"/>
   </a>
 </p>
 
 <p align="center">
-  <img src="[https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white)"/>
-  <img src="[https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)"/>
-  <img src="[https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)"/>
-  <img src="[https://img.shields.io/badge/HTTPX-Async-2C5BB4?style=flat-square](https://img.shields.io/badge/HTTPX-Async-2C5BB4?style=flat-square)"/>
-  <img src="[https://img.shields.io/badge/Linter-Flake8-black?style=flat-square](https://img.shields.io/badge/Linter-Flake8-black?style=flat-square)"/>
+  <img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python"/>
+  <img src="https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit"/>
+  <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI"/>
+  <img src="https://img.shields.io/badge/HTTPX-Async-2C5BB4?style=flat-square" alt="HTTPX"/>
+  <img src="https://img.shields.io/badge/Linter-Flake8-black?style=flat-square" alt="Flake8"/>
 </p>
 
 ---
@@ -101,7 +101,7 @@
 ## ⚙️ Instalación y configuración local
 
 **1. Clonar e instalar dependencias**
-<pre><code>git clone [https://github.com/MarceloNH-IT/herramientas-gestoria-integral.git](https://github.com/MarceloNH-IT/herramientas-gestoria-integral.git)
+<pre><code>git clone https://github.com/MarceloNH-IT/herramientas-gestoria-integral.git
 cd herramientas-gestoria-integral
 
 py -m pip install -r requirements.txt</code></pre>
