@@ -10,19 +10,20 @@
 
 <p align="center">
   <a href="https://gestorianunez-multas.streamlit.app" target="_blank">
-    <img src="https://img.shields.io/badge/Consultar_Infracciones_Online-c9a84c?style=for-the-badge&logoColor=0a1124" alt="Consultar Online"/>
+    <img src="https://img.shields.io/badge/Consultar_Infracciones_Online-c9a84c?style=for-the-badge&logoColor=0a1124" height="64" alt="Consultar Online"/>
   </a>
+  &nbsp;&nbsp;
   <a href="https://wa.me/5491122533325?text=Hola%20Marcelo,%20quiero%20hacer%20una%20consulta." target="_blank">
-    <img src="https://img.shields.io/badge/WhatsApp_Directo-22c55e?style=for-the-badge&logo=whatsapp&logoColor=white" alt="WhatsApp"/>
+    <img src="https://img.shields.io/badge/WhatsApp_Directo-22c55e?style=for-the-badge&logo=whatsapp&logoColor=white" height="64" alt="WhatsApp"/>
   </a>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python"/>
-  <img src="https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit"/>
-  <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI"/>
-  <img src="https://img.shields.io/badge/HTTPX-Async-2C5BB4?style=flat-square" alt="HTTPX"/>
-  <img src="https://img.shields.io/badge/Linter-Flake8-black?style=flat-square" alt="Flake8"/>
+  <img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white" height="34" alt="Python"/>
+  <img src="https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white" height="34" alt="Streamlit"/>
+  <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" height="34" alt="FastAPI"/>
+  <img src="https://img.shields.io/badge/HTTPX-Async-2C5BB4?style=flat-square" height="34" alt="HTTPX"/>
+  <img src="https://img.shields.io/badge/Linter-Flake8-black?style=flat-square" height="34" alt="Flake8"/>
 </p>
 
 ---
@@ -136,4 +137,8 @@ PORTALES_ACTIVOS = "CABA,PBA,Entre Ríos,Avellaneda,Lomas de Zamora"
 - **WhatsApp:** [+54 9 11 2253-3325](https://wa.me/5491122533325)
 - **Email:** marcelonunezgestiones@gmail.com
 
-> *Aviso: La información se obtiene directamente de los portales oficiales de cada jurisdicción y tiene carácter meramente informativo.*
+---
+
+## ⚠️ Aviso legal y alcance del proyecto
+
+> **Aviso importante:** Este proyecto tiene fines **informativos y didácticos** sobre cómo estructurar un consultador web en Python, utilizado en la práctica como herramienta de apoyo en gestoría del automotor. La información mostrada proviene de portales oficiales y puede presentar demoras o resultados parciales; **no constituye un certificado oficial** ni reemplaza los trámites o informes formales ante cada jurisdicción. El uso del software y de las consultas es responsabilidad de quien lo ejecute.
