@@ -89,8 +89,10 @@ def _buscar_importe_en_respuesta(resp_obj: httpx.Response) -> float | None:
     if not visible:
         return None
 
+    _pat_num = r"(\d{1,3}(?:,\d{3})+\.\d{2}|\d{1,3}(?:\.\d{3})+,\d{2}|\d+[.,]\d{2}|\d{1,3}(?:[.,]\d{3})+)(?!\d)"
+
     for m in re.finditer(
-        r"(?:importe|monto|total\s*(?:a\s*pagar)?|arancel|recibo|comprobante|valor|a\s*abonar)\s*:?\s*\$?\s*([\d.]+,[\d]{2}|[\d,]+\.[\d]{2}|[\d.]{3,})",
+        rf"(?:importe(?:\s+neto)?(?:\s+a\s+pagar)?|monto|total\s*(?:a\s*pagar)?|arancel|recibo|comprobante|valor|a\s*abonar)\s*:?\s*\$?\s*{_pat_num}",
         visible,
         re.I,
     ):
@@ -98,7 +100,7 @@ def _buscar_importe_en_respuesta(resp_obj: httpx.Response) -> float | None:
         if val is not None and val > 0:
             return val
 
-    for m in re.finditer(r"\$\s*([\d.]+,[\d]{2}|[\d,]+\.[\d]{2}|[\d.]{3,})", visible):
+    for m in re.finditer(rf"\$\s*{_pat_num}", visible):
         val = limpiar_monto(m.group(1))
         if val is not None and val > 0:
             return val
@@ -133,11 +135,13 @@ def _extraer_causas_lomas(html_text: str) -> List[tuple[Infraccion, int, dict[st
         lugar_txt = cols[idx + 6] if len(cols) > idx + 6 else ""
 
         partes = [
-            p for p in (
+            re.sub(r"\s+", " ", p).strip(" -")
+            for p in (
                 infraccion_txt,
                 f"Fecha: {fecha_txt}" if fecha_txt else "",
                 f"Lugar: {lugar_txt}" if lugar_txt else "",
-            ) if p
+            )
+            if p and p.strip(" -")
         ]
         desc = " — ".join(partes) if partes else "Infracción de tránsito"
         inf = Infraccion(
